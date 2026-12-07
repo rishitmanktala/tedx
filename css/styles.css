@@ -7,13 +7,13 @@
   --ink-primary: #1A1A1A;
   --ink-muted: #3D3D3D;
   --ink-soft: #66615A;
-  --tedx-red: #E62B1E;
+  --tedx-red: #EB0028;
   --kintsugi-gold: #B8860B;
   --radius-photo: 0px;
 
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-editorial: 'Cormorant Garamond', Georgia, serif;
-  --font-ui: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-editorial: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 *,
@@ -37,7 +37,7 @@ body {
   background-position: 0 0, 12px 14px;
   color: var(--ink-primary);
   font-family: var(--font-editorial);
-  font-size: 1.125rem;
+  font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -106,11 +106,21 @@ a {
 }
 
 .brand-lockup__tedx {
-  font-weight: 700;
+  font-family: var(--font-ui);
+  font-weight: 800;
   font-size: 1.05rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: var(--tedx-red);
+  margin-inline-end: 0.25em;
   flex-shrink: 0;
+}
+
+.masthead__tedx {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--tedx-red);
+  margin-inline-end: 0.18em;
 }
 
 .brand-lockup__x {
@@ -147,7 +157,9 @@ a {
 }
 
 .utility-nav a:hover {
-  color: var(--tedx-red);
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .nav-toggle {
@@ -296,7 +308,7 @@ a {
 }
 
 .drawer__link:hover {
-  color: var(--tedx-red);
+  color: var(--kintsugi-gold);
 }
 
 .drawer__footer {
@@ -330,7 +342,7 @@ a {
 }
 
 .edition-bar__status {
-  color: var(--tedx-red);
+  color: var(--ink-primary);
   font-weight: 600;
 }
 
@@ -440,7 +452,7 @@ a {
   line-height: 0.82;
   padding-inline-end: 0.55rem;
   padding-block-start: 0.18rem;
-  color: var(--tedx-red);
+  color: var(--ink-primary);
 }
 
 .quick-facts {
@@ -540,8 +552,8 @@ a {
 }
 
 .btn-broadsheet:hover {
-  background-color: var(--tedx-red);
-  border-color: var(--tedx-red);
+  background-color: var(--ink-muted);
+  border-color: var(--ink-muted);
   color: #FFFFFF;
 }
 
@@ -692,7 +704,7 @@ a {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--tedx-red);
+  color: var(--kintsugi-gold);
 }
 
 .speaker-card__name {
@@ -739,7 +751,8 @@ a {
 }
 
 .speaker-card__btn:hover {
-  color: var(--tedx-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .speaker-card__ext {
@@ -830,7 +843,8 @@ a {
 }
 
 .organizer-card__link:hover {
-  color: var(--tedx-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Venue Section */
@@ -860,7 +874,7 @@ a {
 }
 
 .venue-notice {
-  border-inline-start: 3px solid var(--tedx-red);
+  border-inline-start: 3px solid var(--ink-primary);
   background: var(--bg-parchment);
   padding: 0.9rem 1.1rem;
   margin-block-end: 1.5rem;
@@ -872,7 +886,7 @@ a {
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: var(--tedx-red);
+  color: var(--ink-primary);
   margin-block-end: 0.25rem;
 }
 
@@ -959,7 +973,8 @@ a {
 }
 
 .site-footer__links a:hover {
-  color: var(--tedx-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .site-footer__disclaimer {
@@ -1020,7 +1035,7 @@ a {
 }
 
 .speaker-dialog__number {
-  color: var(--tedx-red);
+  color: var(--ink-primary);
 }
 
 .speaker-dialog__close {

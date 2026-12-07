@@ -101,7 +101,7 @@ function renderOrganizers() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        TED PROFILE ↗
+        ORGANIZER PROFILE ↗
       </a>
     `;
 
