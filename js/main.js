@@ -24,16 +24,25 @@ function renderSpeakers() {
 
     const firstParagraph = speaker.bio.split('\n\n')[0];
 
-    card.innerHTML = `
-      <div class="speaker-card__plate">
-        <img
+    const plateContent = speaker.photo
+      ? `<img
           class="speaker-card__photo"
           src="${speaker.photo}"
           alt="${speaker.name}, ${speaker.role}"
           width="480"
           height="300"
           loading="lazy"
-        >
+        >`
+      : `<svg class="speaker-card__kintsugi" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 155 Q 88 120, 148 92 T 320 35" stroke="#B8860B" stroke-width="1.35"/>
+          <path d="M95 0 Q 125 65, 148 92 T 210 200" stroke="#B8860B" stroke-width="0.9" stroke-dasharray="4 3"/>
+          <circle cx="148" cy="92" r="2.5" fill="#B8860B"/>
+        </svg>
+        <span class="speaker-card__initials" aria-hidden="true">${speaker.initials}</span>`;
+
+    card.innerHTML = `
+      <div class="speaker-card__plate">
+        ${plateContent}
         <span class="speaker-card__fig">FIG. ${speaker.number}</span>
       </div>
       <p class="speaker-card__role">${speaker.role}</p>
@@ -110,8 +119,16 @@ function openSpeakerModal(index) {
   if (!speaker) return;
 
   dialogNumber.textContent = `FIG. ${speaker.number}`;
-  dialogPhoto.src = speaker.photo;
-  dialogPhoto.alt = `${speaker.name}, ${speaker.role}`;
+  const dialogMedia = dialogPhoto.parentElement;
+  if (speaker.photo) {
+    dialogPhoto.src = speaker.photo;
+    dialogPhoto.alt = `${speaker.name}, ${speaker.role}`;
+    dialogMedia.hidden = false;
+  } else {
+    dialogPhoto.removeAttribute('src');
+    dialogPhoto.alt = '';
+    dialogMedia.hidden = true;
+  }
   dialogRole.textContent = speaker.role;
   dialogName.textContent = speaker.name;
   dialogLink.href = speaker.url;

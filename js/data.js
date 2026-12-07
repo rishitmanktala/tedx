@@ -46,8 +46,7 @@ export const SPEAKERS = [
     "initials": "MT",
     "role": "AI Marketing Strategist",
     "bio": "Mohit Thukral is an AI-driven marketing strategist with 17 years of experience helping businesses grow across global markets. His work spans ATL, BTL and digital campaigns for over 300 brands, including Google, Lenovo, AWS, Nestlé, Havells, Mahindra, Philips and Audi. He credits his campaigns with generating ₹110 crore in revenue impact and achieving returns of up to 43 times the investment.\n\nRecognised among Business Mint’s 40 Under 40 influential corporate leaders, Mohit has received more than 50 marketing honours, including Marketing Professional of the Year and Creative Storyteller. He has delivered over 1,000 talks at corporate and educational institutions and appeared on platforms including TEDx and Josh Talks.\n\nAway from the stage, he is a certified yoga practitioner, has completed more than 50 marathons, and finds time for books and poetry.",
-    "url": "https://mohitspeaks.com/",
-    "photo": "assets/images/spk-mohit-thukral.webp"
+    "url": "https://mohitspeaks.com/"
   },
   {
     "id": "speaker-6",
@@ -56,8 +55,7 @@ export const SPEAKERS = [
     "initials": "NS",
     "role": "Co-Founder | Suncity School 37D",
     "bio": "Nandini Singh is the Co-Founder of Suncity School, Sector 37D, Gurugram, and a member of its management team. She has been instrumental in shaping the institution’s vision of providing comprehensive, student-centred education to the growing communities of New Gurugram and the Dwarka Expressway.\n\nHer approach to educational leadership emphasises holistic development, intellectual curiosity and the cultivation of lifelong learning. She advocates progressive pedagogical practices and the introduction of artificial intelligence into school curricula. Equally central to her philosophy is social-emotional learning, supported by meaningful teacher-student relationships, counselling and active parental engagement.\n\nShe continues to champion an educational environment that nurtures individual aptitudes, encourages independent thinking and equips young people with the confidence and life skills to deal with an evolving world.",
-    "url": "https://www.linkedin.com/company/suncity-school-37d",
-    "photo": "assets/images/spk-nandini-singh.jpg"
+    "url": "https://www.linkedin.com/company/suncity-school-37d"
   },
   {
     "id": "speaker-7",
@@ -66,8 +64,7 @@ export const SPEAKERS = [
     "initials": "RC",
     "role": "Serial Tech Founder and Community Builder",
     "bio": "Rishul Chanana is an 18-year-old technology entrepreneur and two-time acquired founder working across artificial intelligence, business operations and community building. He co-founded HackSkye and went on to build Maximally, a hackathon platform that brought together over 15,000 builders, organised more than 20 hackathons and distributed over ₹24 lakh in prizes. Before turning 17, he raised over ₹25 lakh from more than 20 sponsors, helping young people develop ideas into working products. His experience also includes digitising traditional pharmaceutical businesses and developing AI-powered products. Rishul is currently building Hack47, a hacker house that brings ambitious young builders together to experiment and establish companies, and Meritalien, a platform focused on global mobility for exceptional talent. He sees entrepreneurship as a process of experimentation in which setbacks, detours and reinvention help shape what comes next.",
-    "url": "https://rishul.space/",
-    "photo": "assets/images/spk-rishul-chanana.jpg"
+    "url": "https://rishul.space/"
   },
   {
     "id": "speaker-8",

@@ -628,12 +628,32 @@ a {
 
 .speaker-card__plate {
   position: relative;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   aspect-ratio: 16 / 10;
-  background: var(--bg-parchment);
+  background: linear-gradient(135deg, #EAE3D3 0%, #DFD6C3 100%);
   border: 1px solid var(--border-rule);
   margin-block-end: 1rem;
   overflow: hidden;
+}
+
+.speaker-card__kintsugi {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.speaker-card__initials {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
 }
 
 .speaker-card__photo {
