@@ -628,42 +628,40 @@ a {
 
 .speaker-card__plate {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   aspect-ratio: 16 / 10;
-  background: linear-gradient(135deg, #EAE3D3 0%, #DFD6C3 100%);
+  background: var(--bg-parchment);
   border: 1px solid var(--border-rule);
   margin-block-end: 1rem;
   overflow: hidden;
 }
 
-.speaker-card__kintsugi {
-  position: absolute;
-  inset: 0;
+.speaker-card__photo {
   inline-size: 100%;
   block-size: 100%;
-  opacity: 0.55;
-  pointer-events: none;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: var(--radius-photo);
+  filter: grayscale(100%) contrast(1.04);
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.speaker-card:hover .speaker-card__photo {
+  filter: grayscale(0%) contrast(1);
+  transform: scale(1.02);
 }
 
 .speaker-card__fig {
   position: absolute;
-  inset-block-start: 0.6rem;
-  inset-inline-start: 0.7rem;
+  inset-block-start: 0.55rem;
+  inset-inline-start: 0.55rem;
+  padding: 0.15rem 0.45rem;
+  background: rgba(244, 240, 230, 0.9);
+  border: 1px solid var(--border-rule);
   font-family: var(--font-ui);
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--ink-soft);
-}
-
-.speaker-card__initials {
-  position: relative;
-  font-family: var(--font-display);
-  font-size: 2.5rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.14em;
   color: var(--ink-primary);
 }
 
@@ -1026,6 +1024,22 @@ a {
   padding: 1.5rem;
   overflow-y: auto;
   scrollbar-gutter: stable;
+}
+
+.speaker-dialog__media {
+  border: 1px solid var(--border-rule);
+  margin-block-end: 1.15rem;
+  background: var(--bg-parchment);
+  overflow: hidden;
+}
+
+.speaker-dialog__photo {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: var(--radius-photo);
 }
 
 .speaker-dialog__role {
