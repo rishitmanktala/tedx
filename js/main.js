@@ -1,6 +1,6 @@
 import { SPEAKERS, ORGANIZERS } from './data.js';
 
-const speakersGrid = document.getElementById('speakers-grid');
+const speakersList = document.getElementById('speakers-list');
 const organizersGrid = document.getElementById('organizers-grid');
 const speakerDialog = document.getElementById('speaker-dialog');
 const dialogNumber = document.getElementById('dialog-speaker-number');
@@ -12,100 +12,98 @@ const dialogLink = document.getElementById('dialog-speaker-link');
 const dialogCloseBtn = document.getElementById('dialog-close-btn');
 
 /**
- * Render the 9 speaker editorial cards into #speakers-grid.
+ * Render the 9 speakers as a hairline-ruled editorial directory.
+ * Speakers with photos show an inline portrait; speakers without photos stay pure typography.
  */
 function renderSpeakers() {
   const fragment = document.createDocumentFragment();
 
   SPEAKERS.forEach((speaker, index) => {
-    const card = document.createElement('article');
-    card.className = 'speaker-card';
-    card.setAttribute('role', 'listitem');
+    const row = document.createElement('article');
+    row.className = speaker.photo ? 'speaker-row' : 'speaker-row speaker-row--text-only';
+    row.setAttribute('role', 'listitem');
 
     const firstParagraph = speaker.bio.split('\n\n')[0];
+    const photoMarkup = speaker.photo
+      ? `<figure class="speaker-row__photo-wrap">
+          <img
+            class="speaker-row__photo"
+            src="${speaker.photo}"
+            alt="${speaker.name}, ${speaker.role}"
+            width="420"
+            height="315"
+            loading="lazy"
+          >
+        </figure>`
+      : '';
 
-    const plateContent = speaker.photo
-      ? `<img
-          class="speaker-card__photo"
-          src="${speaker.photo}"
-          alt="${speaker.name}, ${speaker.role}"
-          width="480"
-          height="300"
-          loading="lazy"
-        >`
-      : `<svg class="speaker-card__kintsugi" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M0 155 Q 88 120, 148 92 T 320 35" stroke="#B8860B" stroke-width="1.35"/>
-          <path d="M95 0 Q 125 65, 148 92 T 210 200" stroke="#B8860B" stroke-width="0.9" stroke-dasharray="4 3"/>
-          <circle cx="148" cy="92" r="2.5" fill="#B8860B"/>
-        </svg>
-        <span class="speaker-card__initials" aria-hidden="true">${speaker.initials}</span>`;
-
-    card.innerHTML = `
-      <div class="speaker-card__plate">
-        ${plateContent}
-        <span class="speaker-card__fig">FIG. ${speaker.number}</span>
+    row.innerHTML = `
+      <span class="speaker-row__num">${speaker.number}</span>
+      <div class="speaker-row__content">
+        <p class="speaker-row__role">${speaker.role}</p>
+        <h3 class="speaker-row__name">
+          <button type="button" class="speaker-row__name-btn" data-speaker-index="${index}">
+            ${speaker.name}
+          </button>
+        </h3>
+        <p class="speaker-row__excerpt">${firstParagraph}</p>
+        <div class="speaker-row__actions">
+          <button type="button" class="speaker-row__bio-btn" data-speaker-index="${index}">
+            Read bio
+          </button>
+          <a
+            class="speaker-row__ext"
+            href="${speaker.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Website ↗
+          </a>
+        </div>
       </div>
-      <p class="speaker-card__role">${speaker.role}</p>
-      <h3 class="speaker-card__name">${speaker.name}</h3>
-      <p class="speaker-card__excerpt">${firstParagraph}</p>
-      <div class="speaker-card__actions">
-        <button type="button" class="speaker-card__btn" data-speaker-index="${index}">
-          READ FULL PROFILE →
-        </button>
-        <a
-          class="speaker-card__ext"
-          href="${speaker.url}"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="External link for ${speaker.name}"
-        >
-          LINK ↗
-        </a>
-      </div>
+      ${photoMarkup}
     `;
 
-    fragment.appendChild(card);
+    fragment.appendChild(row);
   });
 
-  speakersGrid.appendChild(fragment);
+  speakersList.appendChild(fragment);
 }
 
 /**
- * Render the 5 organizing team cards with their real TEDx profile photos.
+ * Render the 5 organizing team members in an unboxed editorial grid.
  */
 function renderOrganizers() {
   const fragment = document.createDocumentFragment();
 
   ORGANIZERS.forEach((org) => {
-    const card = document.createElement('article');
-    card.className = 'organizer-card';
-    card.setAttribute('role', 'listitem');
+    const item = document.createElement('article');
+    item.className = 'organizer-item';
+    item.setAttribute('role', 'listitem');
 
-    card.innerHTML = `
-      <div class="organizer-card__photo-wrap">
-        <img
-          class="organizer-card__photo"
-          src="${org.photo}"
-          alt="Portrait of ${org.name}, ${org.role}"
-          width="320"
-          height="320"
-          loading="lazy"
-        >
-      </div>
-      <p class="organizer-card__role">${org.role}</p>
-      <h3 class="organizer-card__name">${org.name}</h3>
-      <p class="organizer-card__location">${org.location}</p>
+    item.innerHTML = `
+      <img
+        class="organizer-item__photo"
+        src="${org.photo}"
+        alt="${org.name}, ${org.role}"
+        width="320"
+        height="320"
+        loading="lazy"
+      >
+      <p class="organizer-item__role">${org.role}</p>
+      <h3 class="organizer-item__name">${org.name}</h3>
+      <p class="organizer-item__location">${org.location}</p>
       <a
-        class="organizer-card__link"
+        class="organizer-item__link"
         href="${org.profileUrl}"
         target="_blank"
         rel="noopener noreferrer"
       >
-        ORGANIZER PROFILE ↗
+        Organizer Profile ↗
       </a>
     `;
 
-    fragment.appendChild(card);
+    fragment.appendChild(item);
   });
 
   organizersGrid.appendChild(fragment);
@@ -118,7 +116,7 @@ function openSpeakerModal(index) {
   const speaker = SPEAKERS[index];
   if (!speaker) return;
 
-  dialogNumber.textContent = `FIG. ${speaker.number}`;
+  dialogNumber.textContent = speaker.number;
   const dialogMedia = dialogPhoto.parentElement;
   if (speaker.photo) {
     dialogPhoto.src = speaker.photo;
@@ -129,6 +127,7 @@ function openSpeakerModal(index) {
     dialogPhoto.alt = '';
     dialogMedia.hidden = true;
   }
+
   dialogRole.textContent = speaker.role;
   dialogName.textContent = speaker.name;
   dialogLink.href = speaker.url;
@@ -143,7 +142,7 @@ function openSpeakerModal(index) {
   speakerDialog.showModal();
 }
 
-speakersGrid.addEventListener('click', (event) => {
+speakersList.addEventListener('click', (event) => {
   const btn = event.target.closest('button[data-speaker-index]');
   if (!btn) return;
   openSpeakerModal(Number(btn.dataset.speakerIndex));
@@ -153,7 +152,6 @@ dialogCloseBtn.addEventListener('click', () => {
   speakerDialog.close();
 });
 
-// Fallback light-dismiss for browsers without <dialog closedby="any"> support (e.g. Safari)
 if (!('closedBy' in HTMLDialogElement.prototype)) {
   const isOutsideDialog = (event, dialog) => {
     const rect = dialog.getBoundingClientRect();
