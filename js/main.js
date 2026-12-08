@@ -1,4 +1,4 @@
-import { SPEAKERS, ORGANIZERS } from './data.js';
+import { SPEAKERS, ORGANIZERS } from './data.js?v=2';
 
 const speakersList = document.getElementById('speakers-list');
 const teamGrid = document.getElementById('organizers-grid');

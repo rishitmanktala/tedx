@@ -47,6 +47,7 @@ export const SPEAKERS = [
     role: "AI Marketing Strategist",
     bio: "Mohit Thukral is an AI-driven marketing strategist with 17 years of experience helping businesses grow across global markets. His work spans ATL, BTL and digital campaigns for over 300 brands, including Google, Lenovo, AWS, Nestlé, Havells, Mahindra, Philips and Audi. He credits his campaigns with generating ₹110 crore in revenue impact and achieving returns of up to 43 times the investment.\n\nRecognised among Business Mint’s 40 Under 40 influential corporate leaders, Mohit has received more than 50 marketing honours, including Marketing Professional of the Year and Creative Storyteller. He has delivered over 1,000 talks at corporate and educational institutions and appeared on platforms including TEDx and Josh Talks.\n\nAway from the stage, he is a certified yoga practitioner, has completed more than 50 marathons, and finds time for books and poetry.",
     url: "https://mohitspeaks.com/",
+    photo: "assets/images/spk-mohit-thukral.webp",
   },
   {
     id: "speaker-6",
