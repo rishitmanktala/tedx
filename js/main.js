@@ -1,78 +1,148 @@
-import { SPEAKERS, ORGANIZERS } from './data.js?v=2';
+import { SPEAKERS, ORGANIZERS } from './data.js';
 
-const speakersList = document.getElementById('speakers-list');
+const rosterEl = document.getElementById('speakers-list');
 const teamGrid = document.getElementById('organizers-grid');
 const dialog = document.getElementById('speaker-dialog');
 
-speakersList.innerHTML = SPEAKERS.map((s, i) => `
-  <article class="speaker-row ${s.photo ? '' : 'no-photo'}">
-    <span class="speaker-num">${s.number}</span>
-    <div>
-      <p class="speaker-role">${s.role}</p>
-      <h3 class="speaker-name">
-        <button type="button" data-idx="${i}">${s.name}</button>
-      </h3>
-      <p class="speaker-excerpt">${s.bio.split('\n\n')[0]}</p>
-      <div class="speaker-actions">
-        <button type="button" data-idx="${i}">Read bio</button>
-        <a href="${s.url}" target="_blank" rel="noopener noreferrer">Website ↗</a>
-      </div>
-    </div>
-    ${s.photo ? `<img class="speaker-photo" src="${s.photo}" alt="${s.name}, ${s.role}" loading="lazy">` : ''}
-  </article>
-`).join('');
+const spotlightImg = document.getElementById('spotlight-img');
+const spotlightQuote = document.getElementById('spotlight-quote');
+const spotlightQuoteText = document.getElementById('spotlight-quote-text');
+const spotlightMeta = document.getElementById('spotlight-meta');
+const spotlightName = document.getElementById('spotlight-name');
+const spotlightRole = document.getElementById('spotlight-role');
+const spotlightExcerpt = document.getElementById('spotlight-excerpt');
+const spotlightBioBtn = document.getElementById('spotlight-bio-btn');
+const spotlightUrl = document.getElementById('spotlight-url');
 
-teamGrid.innerHTML = ORGANIZERS.map((o) => `
-  <article class="team-member">
-    <img src="${o.photo}" alt="${o.name}, ${o.role}" loading="lazy">
-    <p class="team-role">${o.role}</p>
-    <h3 class="team-name">${o.name}</h3>
-    <p class="team-loc">${o.location}</p>
-    <a class="team-link" href="${o.profileUrl}" target="_blank" rel="noopener noreferrer">Organizer Profile ↗</a>
-  </article>
-`).join('');
+let activeSpeakerIdx = 0;
+
+function renderSpeakers() {
+  rosterEl.innerHTML = SPEAKERS.map((speaker, idx) => `
+    <button
+      type="button"
+      class="roster-row ${idx === 0 ? 'is-active' : ''}"
+      data-idx="${idx}"
+      role="listitem"
+    >
+      <span class="roster-num">${speaker.number}</span>
+      <span class="roster-main">
+        ${speaker.photo ? `<img class="roster-thumb" src="${speaker.photo}" alt="" loading="lazy">` : ''}
+        <span class="roster-text">
+          <span class="roster-name">${speaker.name}</span>
+          <span class="roster-role">${speaker.role}</span>
+        </span>
+      </span>
+      <span class="roster-arrow" aria-hidden="true">→</span>
+    </button>
+  `).join('');
+}
+
+function updateSpotlight(index) {
+  const speaker = SPEAKERS[index];
+  if (!speaker) return;
+
+  activeSpeakerIdx = index;
+
+  rosterEl.querySelectorAll('.roster-row').forEach((row, idx) => {
+    row.classList.toggle('is-active', idx === index);
+  });
+
+  if (speaker.photo) {
+    spotlightImg.src = speaker.photo;
+    spotlightImg.alt = `${speaker.name}, ${speaker.role}`;
+    spotlightImg.hidden = false;
+    spotlightQuote.hidden = true;
+  } else {
+    spotlightImg.removeAttribute('src');
+    spotlightImg.hidden = true;
+    spotlightQuoteText.textContent = speaker.bio.split('\n\n')[0];
+    spotlightQuote.hidden = false;
+  }
+
+  spotlightMeta.textContent = `${speaker.number} · ${speaker.domain || 'Speaker'}`;
+  spotlightName.textContent = speaker.name;
+  spotlightRole.textContent = speaker.role;
+  spotlightExcerpt.textContent = speaker.bio.split('\n\n')[0];
+  spotlightUrl.href = speaker.url;
+}
+
+function renderOrganizers() {
+  teamGrid.innerHTML = ORGANIZERS.map((member) => `
+    <article class="team-member">
+      <div class="team-photo-wrap">
+        <img src="${member.photo}" alt="${member.name}, ${member.role}" loading="lazy">
+      </div>
+      <div class="team-info">
+        <p class="team-role">${member.role}</p>
+        <h3 class="team-name">${member.name}</h3>
+        <p class="team-loc">${member.location}</p>
+        <a class="team-link" href="${member.profileUrl}" target="_blank" rel="noopener noreferrer">Organizer Profile ↗</a>
+      </div>
+    </article>
+  `).join('');
+}
 
 function openSpeaker(index) {
-  const s = SPEAKERS[index];
-  if (!s) return;
+  const speaker = SPEAKERS[index];
+  if (!speaker) return;
 
   const photo = document.getElementById('dialog-photo');
-  if (s.photo) {
-    photo.src = s.photo;
-    photo.alt = `${s.name}, ${s.role}`;
+  if (speaker.photo) {
+    photo.src = speaker.photo;
+    photo.alt = `${speaker.name}, ${speaker.role}`;
     photo.hidden = false;
   } else {
     photo.removeAttribute('src');
     photo.hidden = true;
   }
 
-  document.getElementById('dialog-num').textContent = s.number;
-  document.getElementById('dialog-role').textContent = s.role;
-  document.getElementById('dialog-name').textContent = s.name;
-  document.getElementById('dialog-link').href = s.url;
+  document.getElementById('dialog-num').textContent = speaker.number;
+  document.getElementById('dialog-domain').textContent = speaker.domain || 'Speaker';
+  document.getElementById('dialog-role').textContent = speaker.role;
+  document.getElementById('dialog-name').textContent = speaker.name;
+  document.getElementById('dialog-link').href = speaker.url;
 
   const bio = document.getElementById('dialog-bio');
   bio.replaceChildren();
-  s.bio.split('\n\n').forEach((text) => {
+  speaker.bio.split('\n\n').forEach((paragraph) => {
     const p = document.createElement('p');
-    p.textContent = text.trim();
+    p.textContent = paragraph.trim();
     bio.appendChild(p);
   });
 
   dialog.showModal();
 }
 
-speakersList.addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-idx]');
-  if (btn) openSpeaker(Number(btn.dataset.idx));
+renderSpeakers();
+updateSpotlight(0);
+renderOrganizers();
+
+rosterEl.addEventListener('mouseover', (e) => {
+  const row = e.target.closest('.roster-row[data-idx]');
+  if (row) updateSpotlight(Number(row.dataset.idx));
 });
+
+rosterEl.addEventListener('focusin', (e) => {
+  const row = e.target.closest('.roster-row[data-idx]');
+  if (row) updateSpotlight(Number(row.dataset.idx));
+});
+
+rosterEl.addEventListener('click', (e) => {
+  const row = e.target.closest('.roster-row[data-idx]');
+  if (row) {
+    const idx = Number(row.dataset.idx);
+    updateSpotlight(idx);
+    openSpeaker(idx);
+  }
+});
+
+spotlightBioBtn.addEventListener('click', () => openSpeaker(activeSpeakerIdx));
 
 document.getElementById('dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (e) => {
   if (e.target === dialog) dialog.close();
 });
 
-// Mobile menu
 const menu = document.getElementById('mobile-menu');
 const menuBtn = document.getElementById('menu-btn');
 

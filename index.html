@@ -3,164 +3,222 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TEDxSuncity School 37D Youth — RE:FORM</title>
-  <meta name="description" content="TEDxSuncity School 37D Youth — RE:FORM: People, Ideas, Systems, What Comes Next. December 26, 2026 in Gurugram, Haryana, India.">
+  <title>TEDxSuncity School 37D Youth | RE:FORM</title>
+  <meta name="description" content="TEDxSuncity School 37D Youth: RE:FORM. December 26, 2026 in Gurugram, Haryana, India.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a href="#top" class="brand">
+      <a href="#top" class="brand" aria-label="TEDxSuncity School 37D Youth home">
         <span class="tedx">TEDx</span><span class="brand-name">Suncity School 37D Youth</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
+        <a href="#theme">Theme</a>
         <a href="#speakers">Speakers</a>
         <a href="#organizers">Team</a>
         <a href="#venue">Venue</a>
       </nav>
 
-      <button type="button" id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <line x1="3" y1="7" x2="21" y2="7"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="17" x2="21" y2="17"></line>
-        </svg>
-      </button>
+      <div class="topbar-actions">
+        <a href="https://www.ted.com/tedx/events/69538" target="_blank" rel="noopener noreferrer" class="nav-cta hide-sm">
+          TED.com Event Page ↗
+        </a>
+        <button type="button" id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <dialog id="mobile-menu" class="mobile-menu" aria-label="Navigation">
     <div class="mobile-menu-head">
-      <span>Menu</span>
+      <span class="brand-mini"><span class="tedx">TEDx</span>Suncity School 37D Youth</span>
       <button type="button" id="menu-close" class="close-btn" aria-label="Close menu">✕</button>
     </div>
     <nav class="mobile-nav">
-      <a href="#front-page">Overview</a>
+      <a href="#overview">Overview</a>
+      <a href="#theme">Theme</a>
       <a href="#speakers">Speakers</a>
       <a href="#organizers">Organizing Team</a>
       <a href="#venue">Venue</a>
     </nav>
-    <a href="https://www.ted.com/tedx/events/69538" target="_blank" rel="noopener noreferrer" class="btn">
-      Official Event Listing ↗
+    <a href="https://www.ted.com/tedx/events/69538" target="_blank" rel="noopener noreferrer" class="btn-primary">
+      TED.com Event Page ↗
     </a>
   </dialog>
 
-  <main id="top" class="wrap">
-    <section class="masthead">
-      <div class="meta-bar">
-        <span>Gurugram, Haryana</span>
-        <span class="hide-sm">Suncity School, Sector 37D</span>
-        <span>Invite-Only</span>
-      </div>
-
-      <h1 class="masthead-title">
-        <span class="tedx">TEDx</span>Suncity School 37D Youth
-      </h1>
-
-      <div class="meta-bar meta-bar-strong">
-        <span class="hide-sm">December 26, 2026</span>
-        <span>8:15 AM – 1:45 PM IST</span>
-        <span>Theme: <strong>RE:FORM</strong></span>
-      </div>
-    </section>
-
-    <section id="front-page" class="hero">
-      <div class="hero-intro">
-        <h2 class="hero-title">RE:FORM — People, Ideas, Systems, What Comes Next</h2>
-        <p class="hero-sub">
-          This independently organized TEDxYouth event brings the community together at Suncity School 37D in Gurugram to share ideas worth spreading.
-        </p>
-      </div>
-
-      <div class="hero-grid">
-        <div class="hero-lead">
-          <p class="drop-cap">
-            Nine speakers across aerospace, broadcasting, animation, marketing, education, technology, public policy, and culinary arts gather for a half-day program of live talks under 18 minutes.
-          </p>
-          <dl class="facts">
-            <div><dt>Date</dt><dd>December 26, 2026</dd></div>
-            <div><dt>Time</dt><dd>8:15 AM – 1:45 PM (GMT+5:30)</dd></div>
-            <div><dt>Format</dt><dd>TEDxYouth · Talks under 18 min</dd></div>
-            <div><dt>Admission</dt><dd>Invite-Only (up to 100 guests)</dd></div>
-          </dl>
-        </div>
-
-        <figure class="hero-art">
+  <main id="top">
+    <section id="overview" class="hero">
+      <div class="wrap">
+        <figure class="hero-poster">
           <img
-            src="assets/images/reform-banner.jpg"
-            alt="TEDxSuncity School 37D Youth RE:FORM artwork"
-            width="1200"
-            height="675"
+            src="assets/images/reform-banner.jpg?v=2"
+            alt="TEDxSuncity School 37D Youth, RE:FORM: People, Ideas, Systems, What Comes Next. December 26, 2026"
+            width="1344"
+            height="756"
           >
-          <figcaption>Official event artwork for RE:FORM.</figcaption>
         </figure>
 
-        <aside class="hero-side">
-          <p class="side-label">Event Program</p>
-          <p>
-            Hosted at Suncity School 37D, Sector 37D, Gurugram, the event is curated around a single question: how people, ideas, and systems adapt for what comes next.
-          </p>
-          <div class="side-actions">
-            <a href="#speakers" class="btn">View Speakers</a>
-            <a href="https://www.ted.com/tedx/events/69538" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-              Official Event Listing ↗
-            </a>
+        <div class="hero-summary">
+          <div class="hero-intro">
+            <p class="hero-lead">
+              Join us at Suncity School 37D in Gurugram for a half-day TEDxYouth event. Nine speakers, live talks under 18 minutes, and an audience of 100 guests.
+            </p>
+            <div class="hero-actions">
+              <a href="#speakers" class="btn-primary">See the Speakers</a>
+              <a href="https://www.ted.com/tedx/events/69538" target="_blank" rel="noopener noreferrer" class="text-link">
+                Official Event Listing ↗
+              </a>
+            </div>
           </div>
-        </aside>
+
+          <dl class="event-specs">
+            <div>
+              <dt>Date</dt>
+              <dd>December 26, 2026</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>8:15 AM – 1:45 PM IST</dd>
+            </div>
+            <div>
+              <dt>Format</dt>
+              <dd>Talks under 18 min, no panels</dd>
+            </div>
+            <div>
+              <dt>Attendance</dt>
+              <dd>Invite-only (up to 100 guests)</dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
 
-    <section id="speakers" class="section">
-      <div class="section-head">
-        <h2>Speakers</h2>
-        <p>
-          Speakers may not be confirmed. Check the
-          <a href="https://www.ted.com/tedx/events/69538" target="_blank" rel="noopener noreferrer">official event page</a>
-          for the latest lineup.
-        </p>
-      </div>
-      <div id="speakers-list" class="speakers-list"></div>
-    </section>
-
-    <section id="organizers" class="section">
-      <div class="section-head">
-        <h2>Organizing Team</h2>
-      </div>
-      <div id="organizers-grid" class="team-grid"></div>
-    </section>
-
-    <section id="venue" class="section section-last">
-      <div class="section-head">
-        <h2>Venue</h2>
-      </div>
-      <div class="venue-grid">
-        <div>
-          <h3 class="venue-name">Suncity School 37D</h3>
-          <p class="venue-addr">Sector 37D, Gurugram, Haryana, India</p>
-          <p class="venue-note">
-            Invite-only event capped at 100 in-person guests. Public registration and ticket sales are not open.
+    <section id="theme" class="section theme-section">
+      <div class="wrap theme-layout">
+        <div class="theme-aside">
+          <h2>RE:FORM</h2>
+          <p class="theme-note">
+            Kintsugi repairs broken pottery with gold instead of hiding the cracks. RE:FORM asks what that looks like for people, ideas, and the systems we live in.
           </p>
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=28.455374,76.97168"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn"
-          >
-            Open in Google Maps ↗
-          </a>
         </div>
 
-        <div class="venue-map">
-          <iframe
-            title="Map of Suncity School 37D, Gurugram"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=76.96168%2C28.448374%2C76.98168%2C28.462374&amp;layer=mapnik&amp;marker=28.455374%2C76.97168"
-            loading="lazy"
-          ></iframe>
-          <p class="coords">28.4554° N, 76.9717° E · Gurugram, Haryana</p>
+        <ol class="theme-list">
+          <li class="theme-item">
+            <span class="theme-num">01</span>
+            <div class="theme-content">
+              <h3>People</h3>
+              <p>Personal stories from people who took unconventional paths or worked in demanding environments.</p>
+            </div>
+          </li>
+          <li class="theme-item">
+            <span class="theme-num">02</span>
+            <div class="theme-content">
+              <h3>Ideas</h3>
+              <p>Focused talks under 18 minutes, built around one clear idea worth sharing.</p>
+            </div>
+          </li>
+          <li class="theme-item">
+            <span class="theme-num">03</span>
+            <div class="theme-content">
+              <h3>Systems</h3>
+              <p>A closer look at how schools, media, public policy, and technology are changing right now.</p>
+            </div>
+          </li>
+          <li class="theme-item">
+            <span class="theme-num">04</span>
+            <div class="theme-content">
+              <h3>What Comes Next</h3>
+              <p>Practical questions about what young people and builders should focus on next.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="speakers" class="section speakers-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Speakers</h2>
+          <p class="section-sub">
+            Lineup is subject to final confirmation. Check the
+            <a href="https://www.ted.com/tedx/events/69538" target="_blank" rel="noopener noreferrer">official event page</a>
+            for updates.
+          </p>
+        </div>
+
+        <div class="speakers-workspace">
+          <aside class="speaker-spotlight" aria-live="polite">
+            <div id="spotlight-media" class="spotlight-media">
+              <img id="spotlight-img" src="" alt="" hidden>
+              <div id="spotlight-quote" class="spotlight-quote" hidden>
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <p id="spotlight-quote-text"></p>
+              </div>
+            </div>
+            <p id="spotlight-meta" class="spotlight-meta"></p>
+            <h3 id="spotlight-name" class="spotlight-name"></h3>
+            <p id="spotlight-role" class="spotlight-role"></p>
+            <p id="spotlight-excerpt" class="spotlight-excerpt"></p>
+            <div class="spotlight-actions">
+              <button type="button" id="spotlight-bio-btn" class="btn-primary">Read Full Bio</button>
+              <a id="spotlight-url" href="#" target="_blank" rel="noopener noreferrer" class="text-link">Website ↗</a>
+            </div>
+          </aside>
+
+          <div id="speakers-list" class="speaker-roster" role="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="organizers" class="section team-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Organizing Team</h2>
+        </div>
+        <div id="organizers-grid" class="team-grid"></div>
+      </div>
+    </section>
+
+    <section id="venue" class="section venue-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Venue</h2>
+        </div>
+        <div class="venue-split">
+          <div class="venue-info">
+            <h3 class="venue-name">Suncity School 37D</h3>
+            <p class="venue-addr">Sector 37D, Gurugram, Haryana, India</p>
+            <p class="venue-note">
+              This is an invite-only TEDxYouth event capped at 100 in-person guests. Public tickets are not open.
+            </p>
+            <p class="venue-coords">28.4554° N, 76.9717° E · GMT+5:30</p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=28.455374,76.97168"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Open in Google Maps ↗
+            </a>
+          </div>
+
+          <div class="venue-map">
+            <iframe
+              title="Map of Suncity School 37D, Gurugram"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=76.96168%2C28.448374%2C76.98168%2C28.462374&amp;layer=mapnik&amp;marker=28.455374%2C76.97168"
+              loading="lazy"
+            ></iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -173,7 +231,10 @@
           <span class="tedx">TEDx</span>Suncity School 37D Youth
         </div>
         <div class="footer-links">
-          <a href="https://www.ted.com/tedx/events/69538" target="_blank" rel="noopener noreferrer">Official Event Listing</a>
+          <a href="#theme">Theme</a>
+          <a href="#speakers">Speakers</a>
+          <a href="#organizers">Team</a>
+          <a href="https://www.ted.com/tedx/events/69538" target="_blank" rel="noopener noreferrer">Official Event Listing ↗</a>
           <a href="#top">Back to Top</a>
         </div>
       </div>
@@ -185,23 +246,27 @@
 
   <dialog id="speaker-dialog" class="modal" aria-labelledby="dialog-name">
     <div class="modal-head">
-      <span id="dialog-num">01</span>
+      <div class="modal-head-meta">
+        <span id="dialog-num">01</span>
+        <span>·</span>
+        <span id="dialog-domain"></span>
+      </div>
       <button type="button" id="dialog-close" class="close-btn" aria-label="Close">✕</button>
     </div>
     <div class="modal-body">
       <img id="dialog-photo" class="modal-photo" src="" alt="" hidden>
       <p id="dialog-role" class="modal-role"></p>
-      <h1 id="dialog-name" class="modal-name"></h1>
+      <h2 id="dialog-name" class="modal-name"></h2>
       <div id="dialog-bio" class="modal-bio"></div>
     </div>
     <div class="modal-foot">
-      <a id="dialog-link" href="#" target="_blank" rel="noopener noreferrer" class="btn">External Profile ↗</a>
+      <a id="dialog-link" href="#" target="_blank" rel="noopener noreferrer" class="text-link">External Profile ↗</a>
       <form method="dialog">
-        <button type="submit" class="btn btn-outline">Close</button>
+        <button type="submit" class="btn-primary">Close</button>
       </form>
     </div>
   </dialog>
 
-  <script type="module" src="js/main.js?v=2"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
