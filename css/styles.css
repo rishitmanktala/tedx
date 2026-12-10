@@ -6,11 +6,11 @@
   --surface-light: #f6f6f6;
   --white: #ffffff;
   --muted-dark: rgba(255, 255, 255, 0.74);
-  --soft-dark: rgba(255, 255, 255, 0.56);
+  --soft-dark: rgba(255, 255, 255, 0.65);
   --border-dark: rgba(255, 255, 255, 0.16);
   --border-dark-strong: rgba(255, 255, 255, 0.34);
   --muted-light: #4a4a4a;
-  --soft-light: #6e6e6e;
+  --soft-light: #595959;
   --border-light: #e4e4e4;
   --border-light-strong: #bdbdbd;
   /* Official TED red reserved strictly for the TEDx mark */
@@ -60,6 +60,24 @@ a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--focus-blue);
   outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.7rem 1.2rem;
+  background: var(--white);
+  color: var(--black);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 100px;
+}
+
+.skip-link:focus {
+  top: 1rem;
 }
 
 .wrap {
@@ -121,6 +139,7 @@ button:focus-visible {
   font-size: 0.8rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .btn-pill-white:hover {
@@ -205,6 +224,7 @@ button:focus-visible {
 .nav-links a {
   text-decoration: none;
   padding: 0.25rem 0;
+  white-space: nowrap;
   transition: opacity 0.15s ease;
 }
 
@@ -640,7 +660,8 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.4rem;
+  gap: 0.75rem;
+  padding: 1.25rem 1.4rem;
   border-left: 3px solid var(--accent);
   background: var(--white);
 }
@@ -654,9 +675,14 @@ button:focus-visible {
 
 .spotlight-quote p {
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.55;
+  font-size: 0.96rem;
+  line-height: 1.5;
   color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  line-clamp: 5;
+  overflow: hidden;
 }
 
 .spotlight-meta {
@@ -704,6 +730,9 @@ button:focus-visible {
 }
 
 .speaker-roster {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   border-top: 1px solid var(--border-light);
 }
 
@@ -755,6 +784,17 @@ button:focus-visible {
   object-fit: cover;
   object-position: center 20%;
   flex-shrink: 0;
+}
+
+.roster-thumb-fallback {
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-light);
+  border: 1px solid var(--border-light);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .roster-text {
@@ -1064,6 +1104,12 @@ button:focus-visible {
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .nav-links {
+    gap: 1.25rem;
+  }
+}
+
 @media (max-width: 1024px) {
   .theme-layout,
   .venue-split,
@@ -1080,6 +1126,10 @@ button:focus-visible {
     display: block;
   }
 
+  .roster-thumb-fallback {
+    display: inline-flex;
+  }
+
   .roster-role {
     white-space: normal;
   }
@@ -1093,7 +1143,7 @@ button:focus-visible {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .nav-links,
   .hide-sm {
     display: none;
@@ -1102,7 +1152,9 @@ button:focus-visible {
   .menu-btn {
     display: inline-flex;
   }
+}
 
+@media (max-width: 768px) {
   .team-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1159,5 +1211,18 @@ button:focus-visible {
     grid-template-columns: 2rem 1fr auto;
     gap: 0.75rem;
     padding: 1rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

@@ -16,24 +16,42 @@ const spotlightUrl = document.getElementById('spotlight-url');
 
 let activeSpeakerIdx = 0;
 
+function appendFormattedText(container, text) {
+  container.replaceChildren();
+  const parts = text.split(/(\*[^*]+\*)/g);
+  parts.forEach((part) => {
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      const em = document.createElement('em');
+      em.textContent = part.slice(1, -1);
+      container.appendChild(em);
+    } else if (part) {
+      container.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
 function renderSpeakers() {
   rosterEl.innerHTML = SPEAKERS.map((speaker, idx) => `
-    <button
-      type="button"
-      class="roster-row ${idx === 0 ? 'is-active' : ''}"
-      data-idx="${idx}"
-      role="listitem"
-    >
-      <span class="roster-num">${speaker.number}</span>
-      <span class="roster-main">
-        ${speaker.photo ? `<img class="roster-thumb" src="${speaker.photo}" alt="" loading="lazy">` : ''}
-        <span class="roster-text">
-          <span class="roster-name">${speaker.name}</span>
-          <span class="roster-role">${speaker.role}</span>
+    <li>
+      <button
+        type="button"
+        class="roster-row ${idx === 0 ? 'is-active' : ''}"
+        data-idx="${idx}"
+        aria-pressed="${idx === 0}"
+      >
+        <span class="roster-num">${speaker.number}</span>
+        <span class="roster-main">
+          ${speaker.photo
+            ? `<img class="roster-thumb" src="${speaker.photo}" alt="" loading="lazy">`
+            : `<span class="roster-thumb roster-thumb-fallback" aria-hidden="true">${speaker.initials}</span>`}
+          <span class="roster-text">
+            <span class="roster-name">${speaker.name}</span>
+            <span class="roster-role">${speaker.role}</span>
+          </span>
         </span>
-      </span>
-      <span class="roster-arrow" aria-hidden="true">→</span>
-    </button>
+        <span class="roster-arrow" aria-hidden="true">→</span>
+      </button>
+    </li>
   `).join('');
 }
 
@@ -44,8 +62,12 @@ function updateSpotlight(index) {
   activeSpeakerIdx = index;
 
   rosterEl.querySelectorAll('.roster-row').forEach((row, idx) => {
-    row.classList.toggle('is-active', idx === index);
+    const isActive = idx === index;
+    row.classList.toggle('is-active', isActive);
+    row.setAttribute('aria-pressed', String(isActive));
   });
+
+  const firstParagraph = speaker.bio.split('\n\n')[0];
 
   if (speaker.photo) {
     spotlightImg.src = speaker.photo;
@@ -55,14 +77,14 @@ function updateSpotlight(index) {
   } else {
     spotlightImg.removeAttribute('src');
     spotlightImg.hidden = true;
-    spotlightQuoteText.textContent = speaker.bio.split('\n\n')[0];
+    appendFormattedText(spotlightQuoteText, firstParagraph);
     spotlightQuote.hidden = false;
   }
 
   spotlightMeta.textContent = `${speaker.number} · ${speaker.domain || 'Speaker'}`;
   spotlightName.textContent = speaker.name;
   spotlightRole.textContent = speaker.role;
-  spotlightExcerpt.textContent = speaker.bio.split('\n\n')[0];
+  appendFormattedText(spotlightExcerpt, firstParagraph);
   spotlightUrl.href = speaker.url;
 }
 
@@ -106,7 +128,7 @@ function openSpeaker(index) {
   bio.replaceChildren();
   speaker.bio.split('\n\n').forEach((paragraph) => {
     const p = document.createElement('p');
-    p.textContent = paragraph.trim();
+    appendFormattedText(p, paragraph.trim());
     bio.appendChild(p);
   });
 
@@ -134,6 +156,20 @@ rosterEl.addEventListener('click', (e) => {
     updateSpotlight(idx);
     openSpeaker(idx);
   }
+});
+
+rosterEl.addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  const row = e.target.closest('.roster-row[data-idx]');
+  if (!row) return;
+
+  e.preventDefault();
+  const idx = Number(row.dataset.idx);
+  const nextIdx = e.key === 'ArrowDown'
+    ? (idx + 1) % SPEAKERS.length
+    : (idx - 1 + SPEAKERS.length) % SPEAKERS.length;
+  const nextRow = rosterEl.querySelector(`.roster-row[data-idx="${nextIdx}"]`);
+  if (nextRow) nextRow.focus();
 });
 
 spotlightBioBtn.addEventListener('click', () => openSpeaker(activeSpeakerIdx));
