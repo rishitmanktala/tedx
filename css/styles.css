@@ -15,6 +15,8 @@
   --border-light-strong: #bdbdbd;
   /* Official TED red reserved strictly for the TEDx mark */
   --ted-red: #eb0028;
+  /* Warm terracotta accent */
+  --accent: #d97757;
   --focus-blue: #2672c4;
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
@@ -356,7 +358,7 @@ button:focus-visible {
 }
 
 .hero-period {
-  color: var(--ted-red);
+  color: var(--accent);
   margin-left: 0.02em;
 }
 
@@ -426,11 +428,43 @@ button:focus-visible {
 @container (max-width: 760px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 1.5rem;
+  }
+
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-title {
+    order: 1;
+    margin-bottom: 0;
+  }
+
+  .hero-visual {
+    order: 2;
+  }
+
+  .hero-intro {
+    order: 3;
+    margin-bottom: 0;
+  }
+
+  .hero-sub {
+    order: 4;
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-actions {
+    order: 5;
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-license {
+    order: 6;
   }
 
   .wedge-graphic {
-    width: min(100%, 420px);
+    width: min(100%, 380px);
   }
 }
 
@@ -487,13 +521,13 @@ button:focus-visible {
   color: var(--muted-dark);
 }
 
-.display-red {
+.display-accent {
   margin: 0 0 1.4rem;
   font-size: clamp(3rem, 5.5vw, 4.75rem);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.045em;
-  color: var(--ted-red);
+  color: var(--accent);
 }
 
 .theme-note {
@@ -555,7 +589,7 @@ button:focus-visible {
 }
 
 .theme-item:hover .theme-num {
-  color: var(--white);
+  color: var(--accent);
 }
 
 .theme-content h3 {
@@ -607,7 +641,7 @@ button:focus-visible {
   flex-direction: column;
   justify-content: space-between;
   padding: 1.4rem;
-  border-left: 3px solid var(--ink);
+  border-left: 3px solid var(--accent);
   background: var(--white);
 }
 
@@ -615,7 +649,7 @@ button:focus-visible {
   font-size: 2.25rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .spotlight-quote p {
@@ -704,7 +738,7 @@ button:focus-visible {
 
 .roster-row.is-active .roster-num,
 .roster-row:hover .roster-num {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .roster-main {
@@ -753,7 +787,7 @@ button:focus-visible {
 
 .roster-row.is-active .roster-arrow,
 .roster-row:hover .roster-arrow {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 /* Organizing Team (Black Band) */
