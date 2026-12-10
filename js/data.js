@@ -27,7 +27,7 @@ export const SPEAKERS = [
     id: "speaker-3",
     number: "03",
     name: "Divya Vasudeva (RJ Divyaa)",
-    initials: "DD",
+    initials: "DV",
     role: "Award-Winning Broadcaster and Podcast Creator",
     bio: "Divya Vasudeva, known on air as RJ Divyaa, is an award-winning broadcaster, podcaster and TEDx speaker based in Delhi. Associated with Radio City 91.1 FM for over a decade, she has used radio to explore subjects ranging from menstruation and organ donation to autism and mental health. She created and hosts *Incompletely Yours*, a podcast exploring divorce and personal stories. Beyond broadcasting, Divya has worked as a stage host, student trainer and blogger, helped develop Radio Parwaz, a prison radio initiative for Dr Kiran Bedi's organisation, and trained inmates in Punjab prisons. She also co-founded the NGO Ek badlaav. Her work has received recognition from the New York Radio Awards, the Indian Radio Forum and the Dr Radhakrishnan National Media Award, alongside a Limca Records mention for an on-air organ donation pledge.",
     url: "https://www.linkedin.com/in/divya-vasudeva-rj-divyaa-88b62630/",

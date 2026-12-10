@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/images/hero-mic.jpg">
-  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/styles.css?v=9">
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
@@ -62,7 +62,7 @@
       <a href="#organizers">Organizing Team</a>
       <a href="#venue">Venue</a>
     </nav>
-    <a href="https://www.ted.com/tedx/events/69538" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-dark mobile-cta">
+    <a href="https://www.ted.com/tedx/events/69538" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-white mobile-cta">
       Official Event Page ↗
     </a>
   </dialog>
@@ -310,6 +310,10 @@
           </div>
 
           <div class="venue-map">
+            <div class="venue-map-fallback" aria-hidden="true">
+              <span>Suncity School 37D · Gurugram</span>
+              <small>Interactive map</small>
+            </div>
             <iframe
               title="Map of Suncity School 37D, Gurugram"
               src="https://www.openstreetmap.org/export/embed.html?bbox=76.96168%2C28.448374%2C76.98168%2C28.462374&amp;layer=mapnik&amp;marker=28.455374%2C76.97168"
@@ -325,7 +329,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4 class="footer-heading">TEDxSuncity School 37D Youth</h4>
+          <p class="footer-heading">TEDxSuncity School 37D Youth</p>
           <p class="disclaimer">
             This independent TEDx event is operated under license from TED.
           </p>

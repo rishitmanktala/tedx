@@ -56,6 +56,17 @@ a {
   color: inherit;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--focus-blue);
@@ -112,15 +123,6 @@ button:focus-visible {
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
-}
-
-.btn-pill-red {
-  background: var(--ted-red);
-  color: var(--white);
-}
-
-.btn-pill-red:hover {
-  background: #c90022;
 }
 
 .btn-pill-dark {
@@ -294,14 +296,14 @@ button:focus-visible {
 /* Mobile Menu */
 .mobile-menu {
   margin: 0;
-  padding: 1.5rem 2rem 2.5rem;
+  padding: max(1.25rem, env(safe-area-inset-top, 0px)) max(1.5rem, env(safe-area-inset-right, 0px)) max(2.25rem, env(safe-area-inset-bottom, 0px)) max(1.5rem, env(safe-area-inset-left, 0px));
   width: 100%;
   max-width: 100%;
   height: 100dvh;
   max-height: 100dvh;
   border: 0;
-  background: #e8e8e8;
-  color: var(--ink);
+  background: var(--black);
+  color: var(--white);
 }
 
 .mobile-menu[open] {
@@ -311,19 +313,32 @@ button:focus-visible {
 }
 
 .mobile-menu::backdrop {
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.72);
 }
 
 .mobile-menu-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.mobile-menu .close-btn {
+  color: var(--white);
+  border: 1px solid var(--border-dark);
+  border-radius: 100px;
+}
+
+.mobile-menu .close-btn:hover {
+  background: var(--white);
+  color: var(--black);
 }
 
 .brand-mini {
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--white);
 }
 
 .brand-mini .brand-tedx {
@@ -334,25 +349,34 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.35rem;
+  gap: 0.4rem;
   margin: auto 0;
+  width: 100%;
   text-align: center;
 }
 
 .mobile-nav a {
-  font-size: 1.75rem;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.35rem 1.25rem;
+  font-size: 1.65rem;
+  font-weight: 700;
   letter-spacing: -0.025em;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--white);
+  transition: color 0.15s ease;
 }
 
-.mobile-nav a:hover {
-  opacity: 0.65;
+.mobile-nav a:hover,
+.mobile-nav a:active {
+  color: var(--accent);
 }
 
 .mobile-cta {
   align-self: center;
+  min-height: 48px;
 }
 
 /* Hero Section */
@@ -462,6 +486,7 @@ button:focus-visible {
 
   .hero-visual {
     order: 2;
+    justify-content: flex-start;
   }
 
   .hero-intro {
@@ -659,29 +684,29 @@ button:focus-visible {
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 1.25rem 1.4rem;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
   border-left: 3px solid var(--accent);
   background: var(--white);
 }
 
 .quote-mark {
-  font-size: 2.25rem;
+  font-size: 2.5rem;
   font-weight: 800;
-  line-height: 1;
+  line-height: 0.85;
   color: var(--accent);
 }
 
 .spotlight-quote p {
   margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.55;
   color: var(--ink);
   display: -webkit-box;
-  -webkit-line-clamp: 5;
+  -webkit-line-clamp: 6;
   -webkit-box-orient: vertical;
-  line-clamp: 5;
+  line-clamp: 6;
   overflow: hidden;
 }
 
@@ -781,6 +806,7 @@ button:focus-visible {
   display: none;
   width: 52px;
   height: 52px;
+  border-radius: 6px;
   object-fit: cover;
   object-position: center 20%;
   flex-shrink: 0;
@@ -951,13 +977,37 @@ button:focus-visible {
 }
 
 .venue-map {
+  position: relative;
   min-height: 360px;
   background: var(--surface-light);
   border: 1px solid var(--border-light);
   overflow: clip;
 }
 
+.venue-map-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--muted-light);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.venue-map-fallback small {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--soft-light);
+}
+
 .venue-map iframe {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   min-height: 360px;
@@ -1007,6 +1057,15 @@ button:focus-visible {
 .footer-links a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 /* Bio Modal */
@@ -1165,8 +1224,52 @@ button:focus-visible {
     width: min(1320px, 100% - 2rem);
   }
 
+  .topbar-inner {
+    padding: 0.9rem 0;
+  }
+
+  .hero {
+    padding: 1.5rem 0 2.5rem;
+  }
+
+  .hero-grid {
+    gap: 1.1rem;
+  }
+
+  .hero-title {
+    font-size: clamp(54px, 14vw, 72px);
+  }
+
+  .wedge-graphic {
+    width: min(100%, 305px);
+    margin-inline-start: -4.5%;
+  }
+
+  .hero-intro {
+    font-size: 1.25rem;
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .hero-actions {
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .section {
+    padding: 3.25rem 0;
+  }
+
+  .section-head {
+    margin-bottom: 1.85rem;
+  }
+
   .event-specs {
-    grid-template-columns: 1fr;
+    gap: 1rem 1.25rem;
+    padding-top: 1.25rem;
   }
 
   .team-grid {
@@ -1188,6 +1291,7 @@ button:focus-visible {
     width: 76px;
     height: 76px;
     aspect-ratio: 1 / 1;
+    border-radius: 8px;
   }
 
   .team-member img {
@@ -1199,18 +1303,69 @@ button:focus-visible {
   }
 
   .team-loc {
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.15rem;
   }
 
   .theme-item {
     grid-template-columns: 2.25rem 1fr;
     gap: 0.75rem;
+    padding: 1.25rem 0;
   }
 
   .roster-row {
     grid-template-columns: 2rem 1fr auto;
     gap: 0.75rem;
-    padding: 1rem 0;
+    padding: 0.95rem 0.75rem;
+    border-radius: 8px;
+  }
+
+  .roster-row:active {
+    background: var(--surface-light);
+    transform: scale(0.99);
+  }
+
+  .venue-map,
+  .venue-map iframe {
+    min-height: 260px;
+  }
+
+  .footer {
+    padding: 2.5rem 0;
+  }
+
+  .footer-links {
+    gap: 0.25rem 1.25rem;
+  }
+
+  .modal-head,
+  .modal-foot {
+    padding: 0.875rem 1.25rem;
+  }
+
+  .modal-body {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .event-specs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (pointer: coarse) {
+  .hero-text-link,
+  .team-link,
+  .footer-links a,
+  .modal-foot .text-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .section-sub a {
+    display: inline-block;
+    padding-block: 0.35rem;
   }
 }
 

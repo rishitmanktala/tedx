@@ -74,17 +74,20 @@ function updateSpotlight(index) {
     spotlightImg.alt = `${speaker.name}, ${speaker.role}`;
     spotlightImg.hidden = false;
     spotlightQuote.hidden = true;
+    spotlightExcerpt.hidden = false;
+    appendFormattedText(spotlightExcerpt, firstParagraph);
   } else {
     spotlightImg.removeAttribute('src');
     spotlightImg.hidden = true;
     appendFormattedText(spotlightQuoteText, firstParagraph);
     spotlightQuote.hidden = false;
+    spotlightExcerpt.textContent = '';
+    spotlightExcerpt.hidden = true;
   }
 
   spotlightMeta.textContent = `${speaker.number} · ${speaker.domain || 'Speaker'}`;
   spotlightName.textContent = speaker.name;
   spotlightRole.textContent = speaker.role;
-  appendFormattedText(spotlightExcerpt, firstParagraph);
   spotlightUrl.href = speaker.url;
 }
 
@@ -149,12 +152,16 @@ rosterEl.addEventListener('focusin', (e) => {
   if (row) updateSpotlight(Number(row.dataset.idx));
 });
 
+const desktopSpotlightMQ = window.matchMedia('(min-width: 1025px)');
+
 rosterEl.addEventListener('click', (e) => {
   const row = e.target.closest('.roster-row[data-idx]');
   if (row) {
     const idx = Number(row.dataset.idx);
     updateSpotlight(idx);
-    openSpeaker(idx);
+    if (!desktopSpotlightMQ.matches) {
+      openSpeaker(idx);
+    }
   }
 });
 
